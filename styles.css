@@ -20,6 +20,10 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id] {
+  scroll-margin-top: 96px;
+}
+
 body {
   margin: 0;
   background: var(--paper);
@@ -518,7 +522,8 @@ a {
   gap: 12px;
 }
 
-.partner-strip span {
+.partner-strip span,
+.partner-strip a {
   display: grid;
   place-items: center;
   min-height: 116px;
@@ -530,6 +535,12 @@ a {
   font-weight: 900;
   text-transform: uppercase;
   text-align: center;
+}
+
+.partner-strip a:hover,
+.partner-strip a:focus-visible {
+  border-color: var(--orange);
+  color: var(--orange-dark);
 }
 
 .contact {

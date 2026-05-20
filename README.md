@@ -5,14 +5,19 @@ pomarańczowym i białym.
 
 ## Pliki
 
-- `index.html` - treść strony i miejsca do uzupełnienia.
+- `index.html` - struktura strony i podłączenie plików.
+- `dane.js` - wszystkie edytowalne dane strony w jednym miejscu.
+- `app.js` - skrypt, który wstawia dane z `dane.js` do strony.
 - `styles.css` - wygląd, kolory, responsywność i układ.
 - `assets/logo.jpeg` - logo używane w nagłówku i sekcji głównej.
 - `server.mjs` - prosty lokalny serwer do podglądu strony.
 
 ## Gdzie wpisywać informacje
 
-Najważniejsze miejsca do edycji są w `index.html`:
+Najważniejsze miejsca do edycji są teraz w `dane.js`. Po zmianie danych
+odśwież stronę w przeglądarce.
+
+W `dane.js` zmienisz między innymi:
 
 - hasło drużyny w sekcji głównej,
 - liczby klubu w sekcji statystyk,
@@ -28,4 +33,3 @@ Najważniejsze miejsca do edycji są w `index.html`:
 Aktualnie uruchomiony podgląd:
 
 `http://127.0.0.1:5173/index.html`
-
