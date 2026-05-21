@@ -29,7 +29,7 @@ window.DIA_DANE = {
 
   statystyki: [
     { wartosc: "2026", opis: "rok założenia" },
-    { wartosc: "4+0", opis: "zawodników" },
+    { wartosc: "5+1", opis: "zawodników" },
     { wartosc: "0", opis: "turniejów" },
     { wartosc: "0", opis: "podiów" },
   ],
