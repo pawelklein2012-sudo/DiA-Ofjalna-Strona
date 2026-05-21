@@ -74,7 +74,7 @@ window.DIA_DANE = {
           { nick: "Sornikos", rola: "AWP/SUPPORT" },
           { nick: "Svcrftjy", rola: "AWP/SUPPORT" },
           { nick: "xPotato", rola: "Frager" },
-          { nick: "???", rola: "???" },
+          { nick: "nie pokonany", rola: "???" },
         ],
       },
       {
