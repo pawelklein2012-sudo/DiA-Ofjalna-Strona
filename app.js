@@ -106,7 +106,13 @@
 
         sekcja.osoby.forEach((osoba) => {
           const item = element("li");
-          item.append(element("strong", "", osoba.nick), element("span", "", osoba.rola));
+          const playerName = element("strong", "player-name", osoba.nick);
+
+          if (osoba.kapitan) {
+            playerName.append(element("span", "captain-badge", "C"));
+          }
+
+          item.append(playerName, element("span", "", osoba.rola));
           list.append(item);
         });
 

@@ -51,7 +51,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 78px;
+  min-height: 86px;
   padding: 14px max(22px, calc((100vw - 1180px) / 2));
   background: rgba(8, 8, 8, 0.94);
   border-bottom: 1px solid rgba(255, 106, 0, 0.45);
@@ -62,14 +62,14 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  min-width: 220px;
+  min-width: 238px;
   font-weight: 900;
   text-transform: uppercase;
 }
 
 .brand img {
-  width: 48px;
-  height: 48px;
+  width: 58px;
+  height: 58px;
   border: 2px solid var(--orange);
   border-radius: 6px;
   background: var(--white);
@@ -105,10 +105,10 @@ a {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 560px);
   align-items: center;
   gap: 42px;
-  min-height: calc(100vh - 78px);
+  min-height: calc(100vh - 86px);
   padding: 64px max(22px, calc((100vw - 1180px) / 2)) 76px;
   background:
     linear-gradient(120deg, rgba(255, 106, 0, 0.12) 0 22%, transparent 22% 100%),
@@ -193,7 +193,7 @@ a {
 
 .hero-mark {
   position: relative;
-  min-height: 440px;
+  min-height: 480px;
 }
 
 .hero-mark::before {
@@ -208,7 +208,7 @@ a {
   position: relative;
   display: grid;
   place-items: center;
-  height: 520px;
+  height: 560px;
   padding: 28px;
   background: var(--white);
   border: 8px solid var(--black);
@@ -400,7 +400,7 @@ a {
   border-top: 1px solid rgba(8, 8, 8, 0.12);
 }
 
-.team-card li span {
+.team-card li > span {
   color: var(--muted);
   font-size: 0.88rem;
   font-weight: 800;
@@ -408,8 +408,28 @@ a {
   text-align: right;
 }
 
-.accent-card li span {
+.accent-card li > span {
   color: rgba(8, 8, 8, 0.66);
+}
+
+.player-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.captain-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--orange);
+  color: var(--black);
+  font-size: 0.78rem;
+  font-weight: 950;
+  line-height: 1;
 }
 
 .achievement-grid {
@@ -621,7 +641,7 @@ a {
   }
 
   .logo-frame {
-    height: 420px;
+    height: 450px;
   }
 
   .stats,
@@ -673,7 +693,7 @@ a {
   }
 
   .logo-frame {
-    height: 310px;
+    height: 340px;
     padding: 18px;
   }
 

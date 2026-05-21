@@ -69,7 +69,8 @@ window.DIA_DANE = {
         nazwa: "Pierwszy Skład",
         wyrozniona: false,
         osoby: [
-          { nick: "xKropka", rola: "IGL" },
+          // Tylko jeden zawodnik w pierwszym składzie powinien mieć kapitan: true.
+          { nick: "xKropka", rola: "IGL", kapitan: true },
           { nick: "Sornikos", rola: "AWP/SUPPORT" },
           { nick: "Svcrftjy", rola: "AWP/SUPPORT" },
           { nick: "xPotato", rola: "Frager" },
@@ -81,7 +82,7 @@ window.DIA_DANE = {
         nazwa: "Rezerwowy Skład",
         wyrozniona: true,
         osoby: [
-          { nick: "???", rola: "???" },
+          { nick: "ItzSm3sh", rola: "???" },
           { nick: "???", rola: "???" },
           { nick: "???", rola: "???" },
         ],
