@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="he" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,8 +8,22 @@
       name="description"
       content="Oficjalna strona DiA E-Sport Club - drużyny e-sportowej z sekcjami historii, składów, osiągnięć i kontaktu."
     />
+    <meta name="theme-color" content="#101010" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DiA E-Sport Club | Counter-Strike 2" />
+    <meta property="og:description" content="DiA E-Sport Club — amatorska społeczność Counter-Strike 2." />
+    <meta property="og:image" content="https://di-a-e-sport-club.vercel.app/assets/logo.jpeg" />
+    <meta name="twitter:card" content="summary" />
+    <link id="canonical-link" rel="canonical" href="https://di-a-e-sport-club.vercel.app/?lang=he" />
+    <link rel="alternate" hreflang="he" href="https://di-a-e-sport-club.vercel.app/?lang=he" />
+    <link rel="alternate" hreflang="uk" href="https://di-a-e-sport-club.vercel.app/?lang=uk" />
+    <link rel="alternate" hreflang="pl" href="https://di-a-e-sport-club.vercel.app/?lang=pl" />
+    <link rel="alternate" hreflang="en" href="https://di-a-e-sport-club.vercel.app/?lang=en" />
+    <link rel="alternate" hreflang="ru" href="https://di-a-e-sport-club.vercel.app/?lang=ru" />
+    <link rel="alternate" hreflang="x-default" href="https://di-a-e-sport-club.vercel.app/?lang=he" />
     <link rel="stylesheet" href="styles.css" />
     <script src="dane.js" defer></script>
+    <script src="i18n.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -21,10 +35,17 @@
       <nav class="main-nav" id="main-nav" aria-label="Główna nawigacja">
         <a href="#historia">Historia</a>
         <a href="#sklady">Składy</a>
+        <a href="#strefa">Strefa</a>
+        <a href="#liga">Liga</a>
         <a href="#osiagniecia">Osiągnięcia</a>
         <a href="#mecze">Mecze</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
+      <label class="language-picker"><span class="visually-hidden" id="language-label">Język strony</span>
+        <select id="language-select" aria-labelledby="language-label">
+          <option value="he">עברית</option><option value="uk">Українська</option><option value="pl">Polski</option><option value="en">English</option><option value="ru">Русский</option>
+        </select>
+      </label>
     </header>
 
     <main>
@@ -67,6 +88,30 @@
         </article>
       </section>
 
+      <section class="section club-zone" id="strefa">
+        <div class="section-heading">
+          <p class="eyebrow" id="zone-eyebrow">Strefa DiA</p>
+          <h2 id="zone-title">Nasza zasada</h2>
+          <p id="zone-text">Czy przegramy, czy wygramy — jeden TUSK.</p>
+        </div>
+      </section>
+
+      <section class="section recruitment" id="rekrutacja">
+        <div class="section-heading">
+          <p class="eyebrow" id="recruitment-eyebrow">Rekrutacja</p>
+          <h2 id="recruitment-title">Zagraj z DiA</h2>
+          <p id="recruitment-copy">Opowiedz nam o sobie. Po wysłaniu formularz otworzy Twoją aplikację pocztową; wiadomość wyślesz samodzielnie.</p>
+        </div>
+        <form class="recruitment-form" id="recruitment-form">
+          <label><span id="form-name-label">Nick / imię</span><input name="name" required maxlength="80" autocomplete="name" /></label>
+          <label><span id="form-email-label">Adres e-mail</span><input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
+          <label><span id="form-game-label">Gra i doświadczenie</span><textarea name="experience" rows="4" required maxlength="1200"></textarea></label>
+          <label class="consent-label"><input name="consent" type="checkbox" required /><span id="form-consent">Zgadzam się na wykorzystanie tych danych wyłącznie do kontaktu w sprawie rekrutacji. Formularz nie zapisuje ich na stronie.</span></label>
+          <button type="submit" id="form-submit">Przygotuj wiadomość</button>
+          <p class="form-note" id="form-note">Formularz korzysta z programu pocztowego na Twoim urządzeniu. Nie wysyła ani nie przechowuje danych samodzielnie.</p>
+        </form>
+      </section>
+
       <section class="section split" id="historia">
         <div>
           <p class="eyebrow" id="history-eyebrow">Historia</p>
@@ -92,6 +137,63 @@
           </p>
         </div>
         <div class="team-grid" id="team-grid"></div>
+      </section>
+
+      <section class="section league-section" id="liga">
+        <div class="section-heading">
+          <p class="eyebrow" id="league-eyebrow">Starter League</p>
+          <h2 id="league-title">Liga CS2, w której gramy</h2>
+          <p id="league-text">
+            Starter League to polska liga Counter-Strike 2 dla amatorskich drużyn.
+          </p>
+        </div>
+
+        <div class="league-hero">
+          <div>
+            <span id="league-updated">Dane sprawdzone na stronie Starter League.</span>
+            <div class="league-links" id="league-links"></div>
+          </div>
+          <div class="league-live" id="league-live"></div>
+        </div>
+
+        <div class="league-stats" id="league-stats"></div>
+
+        <article class="league-team-card" id="league-team-card"></article>
+
+        <div class="league-layout">
+          <article class="league-panel">
+            <h3>Status DiA</h3>
+            <div class="division-list" id="league-divisions"></div>
+          </article>
+          <article class="league-panel">
+            <h3>Plan meczowy</h3>
+            <ul class="league-rules" id="league-rules"></ul>
+          </article>
+        </div>
+
+        <div class="league-grid">
+          <article class="league-panel">
+            <h3>Dane z profilu</h3>
+            <div class="league-table" id="league-leaders"></div>
+          </article>
+          <article class="league-panel">
+            <h3>Skład w profilu</h3>
+            <div class="league-table" id="league-player-ranking"></div>
+          </article>
+        </div>
+
+        <div class="league-grid">
+          <article class="league-panel">
+            <h3>Nadchodzące mecze</h3>
+            <div class="fixture-list" id="league-upcoming"></div>
+          </article>
+          <article class="league-panel">
+            <h3>Historia DiA</h3>
+            <div class="fixture-list" id="league-results"></div>
+          </article>
+        </div>
+
+        <article class="league-partner" id="league-partner"></article>
       </section>
 
       <section class="section" id="osiagniecia">
@@ -143,5 +245,6 @@
       <span id="footer-brand">DiA E-Sport Club</span>
       <span id="footer-copy">© 2026. Wszystkie prawa zastrzeżone.</span>
     </footer>
+    <script type="application/ld+json" id="organization-schema">{"@context":"https://schema.org","@type":"SportsOrganization","name":"DiA E-Sport Club","sport":"Esports","email":"bartekmamalego2@gmail.com","sameAs":["https://www.tiktok.com/@dia.official2026","https://starterleague.pl/team/429"]}</script>
   </body>
 </html>

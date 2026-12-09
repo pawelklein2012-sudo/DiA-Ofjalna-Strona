@@ -1,178 +1,103 @@
-// Edytuj dane poniżej, a strona sama podmieni treść po odświeżeniu.
-// Zostaw cudzysłowy i przecinki. Link tymczasowy może zostać jako "#".
+// Dane organizacji potwierdzone w rozmowie. Nie dopisujemy niepotwierdzonych wyników.
 window.DIA_DANE = {
   nazwaKlubu: "DiA E-Sport Club",
-  tytulStrony: "DiA E-Sport Club",
-  opisStrony:
-    "Oficjalna strona DiA E-Sport Club - drużyny e-sportowej z sekcjami historii, składów, osiągnięć i kontaktu.",
+  tytulStrony: "DiA E-Sport Club | Counter-Strike 2",
+  opisStrony: "DiA E-Sport Club — amatorska społeczność Counter-Strike 2 związana z Polską, Izraelem i Ukrainą.",
   logo: "assets/logo.jpeg",
   rokStopki: "2026",
-
   nawigacja: [
     { tekst: "Historia", link: "#historia" },
-    { tekst: "Składy", link: "#sklady" },
-    { tekst: "Osiągnięcia", link: "#osiagniecia" },
-    { tekst: "Mecze", link: "#mecze" },
+    { tekst: "Skład", link: "#sklady" },
+    { tekst: "Rekrutacja", link: "#rekrutacja" },
+    { tekst: "Liga", link: "#liga" },
+    { tekst: "Aktualności", link: "#mecze" },
     { tekst: "Kontakt", link: "#kontakt" },
   ],
-
   start: {
-    etykieta: "Polska organizacja e-sportowa",
+    etykieta: "Polska • Izrael • Ukraina | Amatorski Counter-Strike 2",
     naglowek: "DiA E-Sport Club",
-    opis:
-      "Tu wpisz krótkie hasło drużyny: kim jesteście, w co gracie i z czego chcecie być znani na scenie.",
+    opis: "Czy przegramy, czy wygramy — jeden TUSK. Jesteśmy ekipą, którą połączyła wspólna gra w CS2. Gramy dla rywalizacji, znajomych i dobrej zabawy.",
     przyciski: [
       { tekst: "Poznaj skład", link: "#sklady", styl: "primary" },
-      { tekst: "Zobacz wyniki", link: "#osiagniecia", styl: "secondary" },
+      { tekst: "Dołącz do nas", link: "#rekrutacja", styl: "secondary" },
     ],
   },
-
   statystyki: [
-    { wartosc: "2026", opis: "rok założenia" },
-    { wartosc: "5+1", opis: "zawodników" },
-    { wartosc: "0", opis: "turniejów" },
-    { wartosc: "0", opis: "podiów" },
+    { wartosc: "2025", opis: "początek projektu • IV kwartał" },
+    { wartosc: "4", opis: "zawodników w opublikowanym składzie" },
+    { wartosc: "CS2", opis: "główna gra" },
+    { wartosc: "3", opis: "kraje społeczności" },
   ],
-
+  strefa: {
+    etykieta: "Nasza zasada",
+    naglowek: "Czy przegramy, czy wygramy — jeden TUSK.",
+    opis: "DiA jest społecznością, w której decyzje podejmowane są większością głosów.",
+    kodDostepu: "",
+    role: ["Kibic", "Zawodnik"],
+    nastepnyMeczISO: "",
+    okrzyki: ["Czy przegramy, czy wygramy — jeden TUSK.", "DiA po swoje.", "Gramy razem."],
+    checklista: ["Sprawdź mikrofon i połączenie przed grą.", "Ustalcie skład i godzinę wspólnej gry."],
+    cele: [
+      { tytul: "Grać razem", opis: "Budować społeczność wokół wspólnej gry w CS2." },
+      { tytul: "Rozwijać skład", opis: "Ustalać role i cele wspólnie, bez wymyślania statystyk." },
+    ],
+    szybkieLinki: [
+      { tekst: "Profil DiA w Starter League", link: "https://starterleague.pl/team/429" },
+      { tekst: "TikTok DiA", link: "https://www.tiktok.com/@dia.official2026" },
+    ],
+  },
   historia: {
-    etykieta: "Historia",
-    naglowek: "Od pierwszego lobby do własnych barw.",
-    opis:
-      "Tu wpisz historię powstania DiA E-Sport Club: kto założył drużynę, od jakiej gry wszystko się zaczęło, jakie wartości trzymają ekipę razem i jaki jest kolejny cel.",
+    etykieta: "Nasza historia",
+    naglowek: "Czterech znajomych. Jedna gra. Wspólna ekipa.",
+    opis: "DiA zaczęło się od czterech znajomych, którzy chcieli razem zagrać w Counter-Strike. Z czasem grupa przerodziła się w amatorski klub. Organizacja działa jako społeczność, w której decyzje podejmowane są większością głosów.",
     osCzasu: [
-      {
-        rok: "2025",
-        tytul: "Początek drużyny",
-        opis: "Krótki opis pierwszego składu, serwera albo turnieju.",
-      },
-      {
-        rok: "2026",
-        tytul: "Pierwszy ważny wynik",
-        opis: "Dodaj nazwę rozgrywek, miejsce i najważniejszy moment.",
-      },
-      {
-        rok: "2026",
-        tytul: "Nowy etap",
-        opis: "Opisz rozwój, rekrutację, nową sekcję gry lub partnera.",
-      },
+      { rok: "IV kw. 2025", tytul: "Początek DiA", opis: "Wspólne granie czterech znajomych dało początek ekipie. Wśród założycieli są xKropka i Paweł Klein." },
+      { rok: "2026", tytul: "Starter League", opis: "DiA brało udział w rozgrywkach Starter League. Według informacji organizacji, w sierpniu 2026 drużyna została zdyskwalifikowana." },
     ],
   },
-
+  liga: {
+    etykieta: "Starter League",
+    naglowek: "Udział DiA w lidze",
+    opis: "DiA brało udział w Starter League. Organizacja podaje, że drużyna została zdyskwalifikowana w sierpniu 2026. Ta sekcja opisuje historię udziału, nie aktualne zgłoszenie do ligi.",
+    aktualizacja: "Informacje o udziale przekazane przez organizację DiA.",
+    linki: [{ tekst: "Profil DiA w Starter League", link: "https://starterleague.pl/team/429" }],
+    druzyna: { id: "429", nazwa: "DiA", profil: "https://starterleague.pl/team/429", liga: "Starter League", status: "Udział zakończony — dyskwalifikacja zgłoszona przez organizację", bilans: "Nieopublikowany", mecze: "Niepotwierdzone", kapitan: "xKropka-Kapitan", zawodnicy: "4", opis: "Profil drużyny w Starter League." },
+    statystyki: [{ wartosc: "2026", opis: "rok udziału podany przez organizację" }],
+    live: { data: "", liga: "Starter League", format: "", status: "Historia udziału", gospodarz: "DiA", wynik: "", rywal: "" },
+    dywizje: ["Counter-Strike 2", "Profil drużyny: ID 429"],
+    zasady: ["Nie publikujemy niepotwierdzonych terminów ani wyników."],
+    liderzy: [],
+    rankingGraczy: [{ dywizja: "Informacja z rozmowy", nick: "Sornikos", druzyna: "DiA", rating: "Starter League", kd: "Pozycja: pierwszy od końca", adr: "Sezon do potwierdzenia" }],
+    nadchodzace: [],
+    ostatnieWyniki: [],
+    partner: { nazwa: "Starter League", opis: "Zobacz profil DiA w serwisie ligi.", link: "https://starterleague.pl/team/429" },
+  },
   sklady: {
-    etykieta: "Składy",
-    naglowek: "Zawodnicy i sekcje",
-    opis:
-      "Miejsce na aktualne roster'y, role graczy, nicki i gry, w których występuje klub.",
-    sekcje: [
-      {
-        etykieta: "Sład",
-        nazwa: "Pierwszy Skład",
-        wyrozniona: false,
-        osoby: [
-          // Tylko jeden zawodnik w pierwszym składzie powinien mieć kapitan: true.
-          { nick: "xKropka", rola: "IGL", kapitan: true },
-          { nick: "Sornikos", rola: "AWP/SUPPORT" },
-          { nick: "Svcrftjy", rola: "AWP/SUPPORT" },
-          { nick: "xPotato", rola: "Frager" },
-          { nick: "nie pokonany", rola: "???" },
-        ],
-      },
-      {
-        etykieta: "Rezerwa",
-        nazwa: "Rezerwowy Skład",
-        wyrozniona: true,
-        osoby: [
-          { nick: "ItzSm3sh", rola: "???" },
-          { nick: "???", rola: "???" },
-          { nick: "???", rola: "???" },
-        ],
-      },
-      {
-        etykieta: "Sztab",
-        nazwa: "Management",
-        wyrozniona: false,
-        osoby: [
-          { nick: "xKropka", rola: "owner" },
-          { nick: "???", rola: "coach" },
-          { nick: "???", rola: "media" },
-          { nick: "???", rola: "analyst" },
-        ],
-      },
-    ],
+    etykieta: "Counter-Strike 2",
+    naglowek: "Aktualnie opublikowany skład",
+    opis: "Skład oparty na pseudonimach podanych w rozmowie. Nie przypisujemy indywidualnych statystyk ani niepotwierdzonych ról.",
+    sekcje: [{ etykieta: "CS2", nazwa: "Skład DiA", wyrozniona: true, osoby: [
+      { nick: "xKropka-Kapitan", rola: "Kapitan", kapitan: true },
+      { nick: "Sornikos", rola: "Zawodnik" },
+      { nick: "Svcrftjy", rola: "Zawodnik" },
+      { nick: "xPotato_aim", rola: "Zawodnik" },
+    ] }],
   },
-
-  osiagniecia: {
-    etykieta: "Osiągnięcia",
-    naglowek: "Wyniki, które budują legendę klubu",
-    lista: [
-      {
-        numer: "01",
-        tytul: "1. miejsce - nazwa turnieju",
-        opis: "Dodaj rok, grę, skład i krótki opis finału.",
-      },
-      {
-        numer: "02",
-        tytul: "Top 4 - nazwa ligi",
-        opis: "Dodaj najważniejsze mecze i przeciwników.",
-      },
-      {
-        numer: "03",
-        tytul: "MVP / wyróżnienie",
-        opis: "Dodaj nick zawodnika i za co dostał wyróżnienie.",
-      },
-      {
-        numer: "04",
-        tytul: "Rekord drużyny",
-        opis: "Dodaj serię zwycięstw, wynik map albo inny mocny fakt.",
-      },
-    ],
-  },
-
+  osiagniecia: { etykieta: "Wyróżnione informacje", naglowek: "Udział i społeczność", lista: [
+    { numer: "01", tytul: "Udział w Starter League", opis: "DiA brało udział w lidze; według organizacji drużyna została zdyskwalifikowana w sierpniu 2026." },
+  ] },
   mecze: {
-    etykieta: "Mecze i aktualności",
-    naglowek: "Najbliższe spotkania",
-    nastepnyMecz: {
-      status: "Następny mecz",
-      gospodarz: "DiA",
-      rywal: "Rywal",
-      data: "DD.MM.RRRR, godz. 00:00",
-      rozgrywki: "nazwa ligi / turnieju",
-    },
-    aktualnosci: [
-      {
-        dataWidoczna: "DD.MM.RRRR",
-        dataISO: "2026-01-01",
-        tytul: "Tytuł aktualności",
-        opis: "Krótki opis transferu, meczu, partnerstwa albo rekrutacji.",
-      },
-      {
-        dataWidoczna: "DD.MM.RRRR",
-        dataISO: "2026-01-01",
-        tytul: "Tytuł aktualności",
-        opis: "Krótki opis wydarzenia z życia drużyny.",
-      },
-    ],
+    etykieta: "Aktualności",
+    naglowek: "Wiadomości i mecze",
+    nastepnyMecz: { status: "Brak potwierdzonego terminu", gospodarz: "DiA", rywal: "—", data: "—", rozgrywki: "Brak opublikowanego terminarza." },
+    aktualnosci: [],
   },
-
-  partnerzy: {
-    etykieta: "Partnerzy",
-    naglowek: "Miejsce na sponsorów i współprace",
-    lista: [
-      { nazwa: "Logo partnera", link: "#" },
-      { nazwa: "Logo partnera", link: "#" },
-      { nazwa: "Logo partnera", link: "#" },
-      { nazwa: "Logo partnera", link: "#" },
-    ],
-  },
-
-  kontakt: {
-    etykieta: "Kontakt",
-    naglowek: "Dołącz, zagraj albo napisz w sprawie współpracy.",
-    linki: [
-      { tekst: "kontakt@dia-esport.pl", link: "mailto:kontakt@dia-esport.pl" },
-      { tekst: "Discord: link-do-serwera", link: "#" },
-      { tekst: "Instagram: @diaesportclub", link: "#" },
-      { tekst: "TikTok DiA", link: "https://www.tiktok.com/@dia.official2026?is_from_webapp=1&sender_device=pc" },
-    ],
-  },
+  partnerzy: { etykieta: "Linki DiA", naglowek: "Znajdź nas", lista: [
+    { nazwa: "Starter League", link: "https://starterleague.pl/team/429" },
+    { nazwa: "TikTok DiA", link: "https://www.tiktok.com/@dia.official2026" },
+  ] },
+  kontakt: { etykieta: "Kontakt i rekrutacja", naglowek: "Chcesz zagrać z DiA? Napisz do nas.", linki: [
+    { tekst: "bartekmamalego2@gmail.com", link: "mailto:bartekmamalego2@gmail.com" },
+    { tekst: "TikTok DiA", link: "https://www.tiktok.com/@dia.official2026" },
+  ] },
 };

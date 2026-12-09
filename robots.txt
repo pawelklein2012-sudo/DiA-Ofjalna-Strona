@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://di-a-e-sport-club.vercel.app/sitemap.xml

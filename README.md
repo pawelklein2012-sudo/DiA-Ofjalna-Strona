@@ -1,35 +1,36 @@
 # DiA E-Sport Club
 
-Statyczna strona internetowa drużyny e-sportowej w kolorach czarnym,
-pomarańczowym i białym.
+Statyczna, responsywna strona społeczności Counter-Strike 2. Projekt nie wymaga Cursor ani instalowania bibliotek.
 
-## Pliki
+## Uruchomienie lokalne
 
-- `index.html` - struktura strony i podłączenie plików.
-- `dane.js` - wszystkie edytowalne dane strony w jednym miejscu.
-- `app.js` - skrypt, który wstawia dane z `dane.js` do strony.
-- `styles.css` - wygląd, kolory, responsywność i układ.
-- `assets/logo.jpeg` - logo używane w nagłówku i sekcji głównej.
-- `server.mjs` - prosty lokalny serwer do podglądu strony.
+Otwórz `index.html` w przeglądarce albo uruchom `node server.mjs` i wejdź na `http://127.0.0.1:5173/`.
 
-## Gdzie wpisywać informacje
+## Edycja treści
 
-Najważniejsze miejsca do edycji są teraz w `dane.js`. Po zmianie danych
-odśwież stronę w przeglądarce.
+- `dane.js` zawiera zatwierdzone informacje o organizacji, składzie i historii.
+- `i18n.js` zawiera tłumaczenia; język domyślny to hebrajski. Wybrany język jest zapamiętywany w przeglądarce.
+- `app.js` renderuje treść i obsługuje formularz zgłoszeniowy.
+- `styles.css` zawiera wygląd strony, w tym podstawowe wsparcie układu RTL.
 
-W `dane.js` zmienisz między innymi:
+Nie dodawaj do strony niepotwierdzonych wyników, statystyk, terminów ani ról.
 
-- hasło drużyny w sekcji głównej,
-- liczby klubu w sekcji statystyk,
-- historia i oś czasu,
-- nicki zawodników oraz role,
-- osiągnięcia,
-- mecze i aktualności,
-- partnerzy,
-- kontakt i linki społecznościowe.
+## Rekrutacja
 
-## Podgląd
+Formularz sprawdza wymagane pola, a następnie tworzy wiadomość w lokalnym programie pocztowym użytkownika. Strona sama nie przesyła ani nie zapisuje zgłoszeń. Adres odbiorcy jest zdefiniowany w `app.js`.
 
-Aktualnie uruchomiony podgląd:
+## Panel administratora
 
-`http://127.0.0.1:5173/index.html`
+Ta wersja strony nie ma panelu administratora ani bezpiecznego logowania. Nie należy dodawać hasła administratora do plików JavaScript: każdy odwiedzający może je odczytać. Panel wymagający logowania i zapisu treści potrzebuje serwera, uwierzytelniania oraz bazy danych. Obecny lokalny serwer służy wyłącznie do podglądu plików.
+
+## SEO
+
+Strona zawiera metadane, dane strukturalne, `robots.txt` i `sitemap.xml`. Po publikacji należy sprawdzić domenę w Google Search Console i przesłać mapę witryny. Sama mapa nie gwarantuje indeksowania.
+
+## Informacje organizacji wykorzystane w tej wersji
+
+- Początek: IV kwartał 2025; początki opisano jako wspólne granie czterech znajomych.
+- Główna gra: Counter-Strike 2.
+- Opublikowany skład: xKropka-Kapitan, Sornikos, Svcrftjy i xPotato_aim.
+- Starter League: udział oraz dyskwalifikacja w sierpniu 2026 według informacji organizacji.
+- Nie dodano wyników meczów ani indywidualnych statystyk.

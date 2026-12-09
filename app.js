@@ -1,5 +1,6 @@
-(function () {
-  const dane = window.DIA_DANE;
+﻿(function () {
+  const daneBaza = window.DIA_DANE;
+  let dane = daneBaza;
 
   if (!dane) {
     return;
@@ -33,6 +34,62 @@
     document.querySelectorAll(selector).forEach((image) => {
       image.src = dane.logo;
       image.alt = dane.nazwaKlubu ? `Logo ${dane.nazwaKlubu}` : "";
+    });
+  }
+
+  function getLanguage() {
+    const requested = new URLSearchParams(window.location.search).get("lang");
+    if (["he", "uk", "pl", "en", "ru"].includes(requested)) return requested;
+    try {
+      const saved = localStorage.getItem("dia-language");
+      return ["he", "uk", "pl", "en", "ru"].includes(saved) ? saved : "he";
+    } catch { return "he"; }
+  }
+
+  function translateData(value, translations) {
+    if (typeof value === "string") return translations[value] || value;
+    if (Array.isArray(value)) return value.map((item) => translateData(item, translations));
+    if (value && typeof value === "object") {
+      return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, translateData(item, translations)]));
+    }
+    return value;
+  }
+
+  function applyStaticTranslations(language) {
+    const pack = window.DIA_I18N?.[language] || window.DIA_I18N?.he;
+    const dictionary = { ...(pack?.strings || {}), ...(pack?.ui || {}) };
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const source = node.nodeValue.trim();
+      if (dictionary[source]) node.nodeValue = node.nodeValue.replace(source, dictionary[source]);
+    }
+    document.documentElement.lang = language;
+    document.documentElement.dir = pack?.dir || "ltr";
+    document.querySelectorAll("[placeholder]").forEach((input) => {
+      if (dictionary[input.placeholder]) input.placeholder = dictionary[input.placeholder];
+    });
+    const selector = byId("language-select");
+    if (selector) selector.value = language;
+    const label = byId("language-label");
+    if (label && pack?.ui?.["Język strony"]) label.textContent = pack.ui["Język strony"];
+    selector?.addEventListener("change", () => {
+      try { localStorage.setItem("dia-language", selector.value); } catch {}
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", selector.value);
+      window.location.assign(url);
+    });
+  }
+
+  function setupRecruitmentForm(language) {
+    const form = byId("recruitment-form");
+    if (!form) return;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const subject = encodeURIComponent("DiA E-Sport Club — zgłoszenie rekrutacyjne");
+      const body = encodeURIComponent(`Nick / imię: ${fields.get("name")}\nE-mail: ${fields.get("email")}\nGra i doświadczenie:\n${fields.get("experience")}\n\nJęzyk strony: ${language}`);
+      window.location.href = `mailto:bartekmamalego2@gmail.com?subject=${subject}&body=${body}`;
     });
   }
 
@@ -87,6 +144,214 @@
         return article;
       })
     );
+  }
+
+  function renderLeagueLinks() {
+    const container = byId("league-links");
+
+    if (!container) {
+      return;
+    }
+
+    container.replaceChildren(
+      ...dane.liga.linki.map((link) => {
+        const anchor = element("a", "", link.tekst);
+        anchor.href = link.link;
+        anchor.target = "_blank";
+        anchor.rel = "noreferrer";
+        return anchor;
+      })
+    );
+  }
+
+  function renderLeagueStats() {
+    const container = byId("league-stats");
+
+    if (!container) {
+      return;
+    }
+
+    container.replaceChildren(
+      ...dane.liga.statystyki.map((statystyka) => {
+        const article = element("article");
+        article.append(
+          element("strong", "", statystyka.wartosc),
+          element("span", "", statystyka.opis)
+        );
+        return article;
+      })
+    );
+  }
+
+  function renderLeagueLive() {
+    const container = byId("league-live");
+    const live = dane.liga.live;
+
+    if (!container || !live) {
+      return;
+    }
+
+    const items = [element("span", "status", live.status)];
+    if (live.data || live.format) items.push(element("p", "", [live.data, live.liga, live.format].filter(Boolean).join(" • ")));
+    if (live.gospodarz && live.rywal) {
+      const versus = element("div", "league-live-match");
+      versus.append(element("strong", "", live.gospodarz), element("span", "", live.wynik || "vs"), element("strong", "", live.rywal));
+      items.push(versus);
+    }
+    container.replaceChildren(...items);
+  }
+
+  function renderLeagueDivisions() {
+    const container = byId("league-divisions");
+
+    if (!container) {
+      return;
+    }
+
+    container.replaceChildren(
+      ...dane.liga.dywizje.map((dywizja) => element("span", "", dywizja))
+    );
+  }
+
+  function renderLeagueTeam() {
+    const container = byId("league-team-card");
+    const team = dane.liga.druzyna;
+
+    if (!container || !team) {
+      return;
+    }
+
+    const link = element("a", "", "Profil w Starter League");
+    link.href = team.profil;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+
+    const meta = element("div", "league-team-meta");
+    [
+      ["Liga", team.liga],
+      ["Status", team.status],
+      ["Bilans", team.bilans],
+      ["Zawodnicy", team.zawodnicy],
+      ["Kapitan", team.kapitan],
+      ["ID drużyny", team.id],
+    ].forEach(([label, value]) => {
+      const item = element("div");
+      item.append(element("span", "", label), element("strong", "", value));
+      meta.append(item);
+    });
+
+    container.replaceChildren(
+      element("span", "game-label", "Nasza drużyna"),
+      element("h3", "", team.nazwa),
+      element("p", "", team.opis),
+      meta,
+      link
+    );
+  }
+
+  function renderLeagueRules() {
+    const container = byId("league-rules");
+
+    if (!container) {
+      return;
+    }
+
+    container.replaceChildren(
+      ...dane.liga.zasady.map((zasada) => element("li", "", zasada))
+    );
+  }
+
+  function renderLeagueRows(containerId, rows, mapper) {
+    const container = byId(containerId);
+
+    if (!container) {
+      return;
+    }
+
+    container.replaceChildren(
+      ...rows.map((row) => {
+        const item = element("div", "league-row");
+        const mapped = mapper(row);
+        item.append(
+          element("span", "", mapped.label),
+          element("strong", "", mapped.title),
+          element("small", "", mapped.meta)
+        );
+        return item;
+      })
+    );
+  }
+
+  function renderFixtures(containerId, fixtures) {
+    const container = byId(containerId);
+
+    if (!container) {
+      return;
+    }
+
+    container.replaceChildren(
+      ...fixtures.map((fixture) => {
+        const item = element("div", "fixture-item");
+        item.append(
+          element("span", "", `${fixture.data}${fixture.godzina ? ` • ${fixture.godzina}` : ""}`),
+          element("strong", "", fixture.mecz),
+          element("small", "", fixture.liga)
+        );
+        return item;
+      })
+    );
+  }
+
+  function renderLeaguePartner() {
+    const container = byId("league-partner");
+    const partner = dane.liga.partner;
+
+    if (!container || !partner) {
+      return;
+    }
+
+    const link = element("a", "", "Przejdź do partnera");
+    link.href = partner.link;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+
+    container.replaceChildren(
+      element("span", "game-label", "Źródło danych"),
+      element("h3", "", partner.nazwa),
+      element("p", "", partner.opis),
+      link
+    );
+  }
+
+  function renderLeague() {
+    if (!dane.liga) {
+      return;
+    }
+
+    setText("league-eyebrow", dane.liga.etykieta);
+    setText("league-title", dane.liga.naglowek);
+    setText("league-text", dane.liga.opis);
+    setText("league-updated", dane.liga.aktualizacja);
+
+    renderLeagueLinks();
+    renderLeagueStats();
+    renderLeagueLive();
+    renderLeagueTeam();
+    renderLeagueDivisions();
+    renderLeagueRules();
+    renderLeagueRows("league-leaders", dane.liga.liderzy, (lider) => ({
+      label: lider.dywizja,
+      title: lider.druzyna,
+      meta: `${lider.punkty} • ${lider.bilans} • ${lider.rd}`,
+    }));
+    renderLeagueRows("league-player-ranking", dane.liga.rankingGraczy, (gracz) => ({
+      label: gracz.dywizja,
+      title: gracz.nick,
+      meta: `${gracz.druzyna} • ${gracz.rating} • ${gracz.kd} • ${gracz.adr}`,
+    }));
+    renderFixtures("league-upcoming", dane.liga.nadchodzace);
+    renderFixtures("league-results", dane.liga.ostatnieWyniki);
+    renderLeaguePartner();
   }
 
   function renderTeams() {
@@ -200,12 +465,19 @@
   }
 
   function renderPage() {
+    const language = getLanguage();
+    const pack = window.DIA_I18N?.[language] || window.DIA_I18N?.he;
+    dane = translateData(daneBaza, pack?.strings || {});
     document.title = dane.tytulStrony || dane.nazwaKlubu;
+    const canonical = document.getElementById("canonical-link");
+    if (canonical) canonical.href = `https://di-a-e-sport-club.vercel.app/?lang=${language}`;
 
     const description = document.querySelector('meta[name="description"]');
     if (description) {
       description.content = dane.opisStrony;
     }
+    const socialDescription = document.querySelector('meta[property="og:description"]');
+    if (socialDescription) socialDescription.content = dane.opisStrony;
 
     const brand = document.querySelector(".brand");
     if (brand) {
@@ -219,6 +491,9 @@
     setText("history-eyebrow", dane.historia.etykieta);
     setText("history-title", dane.historia.naglowek);
     setText("history-text", dane.historia.opis);
+    setText("zone-eyebrow", dane.strefa.etykieta);
+    setText("zone-title", dane.strefa.naglowek);
+    setText("zone-text", dane.strefa.opis);
     setText("teams-eyebrow", dane.sklady.etykieta);
     setText("teams-title", dane.sklady.naglowek);
     setText("teams-text", dane.sklady.opis);
@@ -246,13 +521,17 @@
 
     renderStats();
     renderTimeline();
+    renderLeague();
     renderTeams();
     renderAchievements();
     renderNextMatch();
     renderNews();
     renderPartners();
     renderContact();
+    applyStaticTranslations(language);
+    setupRecruitmentForm(language);
   }
 
   document.addEventListener("DOMContentLoaded", renderPage);
 })();
+
