@@ -37,13 +37,22 @@
     });
   }
 
+  const supportedLanguages = ["he", "uk", "pl", "en", "ru"];
+
   function getLanguage() {
     const requested = new URLSearchParams(window.location.search).get("lang");
-    if (["he", "uk", "pl", "en", "ru"].includes(requested)) return requested;
+    if (supportedLanguages.includes(requested)) return requested;
     try {
       const saved = localStorage.getItem("dia-language");
-      return ["he", "uk", "pl", "en", "ru"].includes(saved) ? saved : "he";
-    } catch { return "he"; }
+      if (supportedLanguages.includes(saved)) return saved;
+    } catch {}
+
+    const browserLanguages = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
+    for (const browserLanguage of browserLanguages) {
+      const code = browserLanguage.split("-")[0].toLowerCase();
+      if (supportedLanguages.includes(code)) return code;
+    }
+    return "he";
   }
 
   function translateData(value, translations) {
@@ -69,15 +78,18 @@
     document.querySelectorAll("[placeholder]").forEach((input) => {
       if (dictionary[input.placeholder]) input.placeholder = dictionary[input.placeholder];
     });
-    const selector = byId("language-select");
-    if (selector) selector.value = language;
-    const label = byId("language-label");
-    if (label && pack?.ui?.["Język strony"]) label.textContent = pack.ui["Język strony"];
-    selector?.addEventListener("change", () => {
-      try { localStorage.setItem("dia-language", selector.value); } catch {}
-      const url = new URL(window.location.href);
-      url.searchParams.set("lang", selector.value);
-      window.location.assign(url);
+    document.querySelectorAll(".language-option").forEach((button) => {
+      const selected = button.dataset.language === language;
+      button.classList.toggle("is-active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+      button.addEventListener("click", () => {
+        const selectedLanguage = button.dataset.language;
+        if (!supportedLanguages.includes(selectedLanguage)) return;
+        try { localStorage.setItem("dia-language", selectedLanguage); } catch {}
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", selectedLanguage);
+        window.location.assign(url);
+      });
     });
   }
 

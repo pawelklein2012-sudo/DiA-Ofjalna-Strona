@@ -103,15 +103,48 @@ a {
   color: var(--orange);
 }
 
-.language-picker select {
-  min-width: 118px;
-  padding: 9px 28px 9px 10px;
-  border: 1px solid rgba(255,255,255,.35);
+.language-picker {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+.language-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 5px 7px;
+  border: 1px solid rgba(255,255,255,.28);
   border-radius: 6px;
   background: #171717;
   color: #fff;
   font: inherit;
-  font-weight: 700;
+  font-size: .78rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.language-option img {
+  width: 23px;
+  height: 16px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.language-option:hover,
+.language-option:focus-visible,
+.language-option.is-active {
+  border-color: var(--orange);
+  background: #302016;
+  outline: none;
+}
+
+.language-option.is-active {
+  box-shadow: 0 0 0 1px var(--orange);
 }
 
 .visually-hidden {
@@ -1316,6 +1349,17 @@ html[dir="rtl"] .recruitment-form .consent-label {
   .main-nav a {
     padding: 7px 8px;
     font-size: 0.78rem;
+  }
+
+  .language-picker {
+    justify-content: flex-start;
+    gap: 4px;
+  }
+
+  .language-option {
+    min-height: 34px;
+    padding: 4px 6px;
+    font-size: .74rem;
   }
 
   .recruitment-form {

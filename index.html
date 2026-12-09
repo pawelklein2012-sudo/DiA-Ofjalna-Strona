@@ -41,11 +41,23 @@
         <a href="#mecze">Mecze</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
-      <label class="language-picker"><span class="visually-hidden" id="language-label">Język strony</span>
-        <select id="language-select" aria-labelledby="language-label">
-          <option value="he">עברית</option><option value="uk">Українська</option><option value="pl">Polski</option><option value="en">English</option><option value="ru">Русский</option>
-        </select>
-      </label>
+      <div class="language-picker" id="language-picker" role="group" aria-label="Wybierz język">
+        <button class="language-option" type="button" data-language="he" aria-label="עברית" title="עברית">
+          <img src="assets/flags/Izrael.jpg" alt="" /><span lang="he">עברית</span>
+        </button>
+        <button class="language-option" type="button" data-language="uk" aria-label="Українська" title="Українська">
+          <img src="assets/flags/Ukraina.jpg" alt="" /><span lang="uk">Українська</span>
+        </button>
+        <button class="language-option" type="button" data-language="pl" aria-label="Polski" title="Polski">
+          <img src="assets/flags/Polska.jpg" alt="" /><span lang="pl">Polski</span>
+        </button>
+        <button class="language-option" type="button" data-language="en" aria-label="English" title="English">
+          <img src="assets/flags/Anglia.jpg" alt="" /><span lang="en">English</span>
+        </button>
+        <button class="language-option" type="button" data-language="ru" aria-label="Русский" title="Русский">
+          <img src="assets/flags/Rosja.jpg" alt="" /><span lang="ru">Русский</span>
+        </button>
+      </div>
     </header>
 
     <main>

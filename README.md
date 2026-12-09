@@ -9,7 +9,8 @@ Otwórz `index.html` w przeglądarce albo uruchom `node server.mjs` i wejdź na 
 ## Edycja treści
 
 - `dane.js` zawiera zatwierdzone informacje o organizacji, składzie i historii.
-- `i18n.js` zawiera tłumaczenia; język domyślny to hebrajski. Wybrany język jest zapamiętywany w przeglądarce.
+- `i18n.js` zawiera tłumaczenia. Przy pierwszej wizycie strona wybiera język z ustawień przeglądarki (he, uk, pl, en lub ru); jeśli nie rozpoznaje języka, ustawia hebrajski. Flagi w nagłówku pozwalają zmienić język, a wybór jest zapamiętywany w tej przeglądarce.
+- `assets/flags/` zawiera obrazy flag używane w przyciskach języka.
 - `app.js` renderuje treść i obsługuje formularz zgłoszeniowy.
 - `styles.css` zawiera wygląd strony, w tym podstawowe wsparcie układu RTL.
 
